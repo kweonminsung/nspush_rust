@@ -1,0 +1,33 @@
+[package]
+name = "nspush"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["kweonminsung"]
+description = "An asynchronous DNS Push Notifications client and server over TLS (RFC 8765)"
+repository = "https://github.com/kweonminsung/nspush_rust"
+documentation = "https://docs.rs/nspush"
+license = "MPL-2.0"
+readme = "README.md"
+keywords = ["dns", "dns-push", "dso", "rfc8765", "tokio"]
+categories = ["network-programming", "asynchronous"]
+include = ["src/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = ["client"]
+client = ["dep:tokio", "dep:tokio-rustls", "dep:webpki-roots"]
+server = ["dep:tokio", "dep:tokio-rustls"]
+
+[dependencies]
+domain = { version = "0.13.1", default-features = false, features = ["std"] }
+thiserror = "2"
+tokio = { optional = true, version = "1.55", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tokio-rustls = { optional = true, version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
+webpki-roots = { version = "1", optional = true }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs"] }
+tokio = { version = "1.55", features = ["rt-multi-thread", "test-util"] }

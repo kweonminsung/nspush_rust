@@ -23,7 +23,7 @@ server = ["dep:tokio", "dep:tokio-rustls"]
 
 [dependencies]
 domain = { version = "0.13.1", default-features = false, features = ["std"] }
-thiserror = "2.0.30"
+thiserror = "2.0.31"
 tokio = { optional = true, version = "1.55.1", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
 tokio-rustls = { optional = true, version = "0.26.6", default-features = false, features = ["aws_lc_rs", "tls12"] }
 webpki-roots = { version = "1.0.12", optional = true }
